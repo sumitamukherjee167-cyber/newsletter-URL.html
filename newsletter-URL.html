@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Newsletter URL Builder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 40px auto;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 8px 16px;
+      font-size: 16px;
+    }
+    #output {
+      margin-top: 20px;
+      font-weight: bold;
+      word-break: break-all;
+      color: #0a5;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Newsletter URL Builder</h1>
+
+<form>
+  <label>
+    Primary URL:
+    <input type="text" id="primaryUrl" placeholder="https://www.adobe.com">
+  </label>
+
+  <label>
+    Tracking ID:
+    <input type="text" id="trackingId" placeholder="CGEN123">
+  </label>
+
+  <label>
+    RTID:
+    <input type="text" id="rtid" placeholder="RTID_VALUE">
+  </label>
+
+  <label>
+    IID:
+    <input type="text" id="iid" placeholder="IID_VALUE">
+  </label>
+
+  <label>
+    Click:
+    <select id="click">
+      <option value="gated">gated</option>
+      <option value="ungated">ungated1</option>
+<option value="ungated">ungated2</option>
+<option value="ungated">ungated3</option>
+    </select>
+  </label>
+
+  <label>
+    mktfrm_poi:
+    <select id="poi">
+      <option value="EXPERIENCEMANAGERSITES">EXPERIENCEMANAGERSITES</option>
+      <option value="AdobeLLMOptimizer">AdobeLLMOptimizer</option>
+      <option value="ADOBEEXPERIENCEPLATFORM">ADOBEEXPERIENCEPLATFORM</option>
+      <option value="REAL_TIME_CDP">REAL_TIME_CDP</option>
+    </select>
+  </label>
+
+  <button type="button" onclick="buildUrl()">Build URL</button>
+</form>
+
+<h2>Generated URL:</h2>
+<div id="output"></div>
+
+<script>
+function buildUrl() {
+  const primaryUrl = document.getElementById("primaryUrl").value.trim();
+  const trackingId = document.getElementById("trackingId").value.trim();
+  const rtid = document.getElementById("rtid").value.trim();
+  const iid = document.getElementById("iid").value.trim();
+  const click = document.getElementById("click").value;
+  const poi = document.getElementById("poi").value;
+
+  if (!primaryUrl || !trackingId || !rtid || !iid) {
+    alert("Please fill in all required fields.");
+    return;
+  }
+
+  const finalUrl =
+    `${primaryUrl}?tracking_id=${trackingId}` +
+    `&mv=email` +
+    `&s_rtid=${rtid}` +
+    `&s_iid=${iid}` +
+    `&click=${click}` +
+    `&mktfrm_poi=${poi}`;
+
+  document.getElementById("output").innerText = finalUrl;
+}
+</script>
+
+</body>
+</html>
